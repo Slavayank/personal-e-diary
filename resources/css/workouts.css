@@ -1,0 +1,110 @@
+.workout-promo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-bottom: 20px;
+    padding: 22px 26px;
+    background: linear-gradient(112deg, #f8fcff, #e3eff7);
+    color: #0e2a43;
+}
+
+.workout-promo--illustrated {
+    display: flex;
+    min-height: 232px;
+    align-items: center;
+    padding: clamp(22px, 4vw, 44px);
+    background: linear-gradient(112deg, #f8fcff 8%, #e0edf6 57%, #c5dce9 100%);
+}
+
+.workout-promo__copy {
+    position: relative;
+    z-index: 1;
+}
+
+.workout-promo--illustrated .workout-promo__copy {
+    max-width: 65%;
+}
+
+.workout-promo h2 {
+    margin: 4px 0;
+    font-family: 'Viaoda Libre', Georgia, serif;
+    font-size: clamp(1.6rem, 4vw, 3.2rem);
+    line-height: 1.08;
+    text-wrap: balance;
+}
+
+.workout-promo p { margin: 0 0 9px; }
+.workout-promo .button { margin-top: 8px; }
+
+.home-plan-stack { display: grid; gap: 20px; min-width: 0; }
+.home-plan-stack > .workout-promo { margin-bottom: 0; padding: 16px 20px; }
+.home-plan-stack .workout-promo__copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; }
+.home-plan-stack .workout-promo__copy > :not(.button) { grid-column: 1; }
+.home-plan-stack .workout-promo h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); margin: 0; text-wrap: wrap; }
+.home-plan-stack .workout-promo p { margin: 0; }
+.home-plan-stack .workout-promo .button { grid-area: 1 / 2 / span 3; align-self: center; margin: 0; }
+
+.workout-promo__image {
+    position: absolute;
+    right: 0;
+    bottom: -23%;
+    width: auto;
+    height: 139%;
+    opacity: .57;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent, #000 27%);
+}
+
+.workouts-page { display: grid; gap: 16px; padding-bottom: 24px; }
+.workouts-page > .page-head { margin-bottom: 0; }
+.workout-panel { margin-bottom: 16px; }
+.workout-panel p { margin-block: 0 12px; }
+.workout-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.workout-form label { display: grid; gap: 5px; font-size: .84rem; font-weight: 700; }
+.workout-form input, .workout-form select {
+    min-height: 42px;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #a7bfd2;
+    border-radius: 12px;
+    background: #fff;
+    color: #0e2a43;
+    font: inherit;
+    font-size: 1rem;
+}
+.workout-date { display: inline-flex; gap: 6px; align-items: center; }
+.workout-date input { font: inherit; color: inherit; }
+.workout-list { margin: 8px 0 14px; padding: 0; list-style: none; }
+.workout-list li { margin-bottom: 5px; }
+.diary-entry__workout { margin-top: 12px; }
+.diary-entry__workout h4 { margin: 0; }
+.nav-link--workouts { margin-inline-start: 12px; }
+
+.guided-player {
+    overflow: hidden;
+    border-radius: 24px;
+    background: #101f2e;
+    color: #f3f8fe;
+}
+
+.guided-player__video { aspect-ratio: 16 / 9; min-height: 200px; background: #080e16; }
+.guided-player__video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.guided-player__info, .guided-workout-page__complete { padding: clamp(16px, 3vw, 28px); }
+.guided-player__progress { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 14px; color: #c4ddeb; font-size: .84rem; }
+.guided-player__progress progress { flex: 1 1 150px; width: 100%; height: 7px; accent-color: #9bcde9; }
+.guided-player__cue { margin-top: 14px; }
+.guided-player__cue h2, .guided-workout-page__complete h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.guided-player__cue p, .guided-workout-page__complete p { margin: 0 0 8px; }
+.guided-player__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 16px; }
+.guided-player__actions > a { color: #c4ddeb; text-decoration: underline; text-underline-offset: 3px; }
+.guided-workout-page__complete .button { margin: 8px 8px 0 0; }
+.guided-workout-page__navigation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+
+@media (max-width: 540px) {
+    .home-plan-stack .workout-promo__copy { grid-template-columns: 1fr; }
+    .home-plan-stack .workout-promo .button { grid-area: auto; justify-self: start; margin-top: 6px; }
+    .workout-promo--illustrated { min-height: 196px; }
+    .workout-promo__image { opacity: .38; right: -49px; }
+    .workout-promo--illustrated .workout-promo__copy { max-width: 79%; }
+    .workout-panel .workout-form .button { margin-inline-start: 0; }
+}

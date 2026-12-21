@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Diary design system</title>
+    <link rel="stylesheet" href="../resources/css/app.css">
+    <style>
+        .catalog { width: min(100%, 1240px); margin-inline: auto; padding: 24px clamp(12px, 4vw, 48px) 56px; }
+        .catalog-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+        .catalog-top .brand { padding: 0; }
+        .catalog-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+        .catalog-nav a { display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; color: var(--blue-800); font-size: 13px; font-weight: 700; }
+        .catalog-nav a:hover { background: var(--blue-100); }
+        .catalog-hero { display: grid; grid-template-columns: 1fr .78fr; gap: clamp(16px, 3vw, 36px); align-items: center; margin-block: 28px; }
+        .catalog-hero .page-head { padding: 0; align-items: flex-start; }
+        .catalog-hero .page-title { line-height: 1.02; }
+        .catalog-hero .page-sub { max-width: 42ch; color: var(--ink-soft); }
+        .catalog-hero .link-button { display: inline-flex; margin-top: 14px; }
+        .catalog-art { margin: 0; min-width: 0; position: relative; aspect-ratio: 2.05; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); }
+        .catalog-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+        .catalog-art figcaption { position: absolute; bottom: 12px; left: 12px; background: var(--blue-950); color: #fff; border-radius: 999px; padding: 5px 10px; font-size: 11.5px; }
+        .catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+        .catalog-wide { grid-column: 1 / -1; }
+        .catalog .card-head { margin-bottom: 14px; }
+        .catalog .card-title { color: var(--blue-800); }
+        .catalog-copy { color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+        .catalog-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr)); gap: 12px; }
+        .catalog-swatch { display: grid; gap: 3px; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 14px; }
+        .catalog-swatch::before { content: ''; min-height: 42px; border-radius: 8px; border: 1px solid var(--line); background: var(--swatch); }
+        .catalog-swatch dt { font-size: 12px; font-weight: 700; }
+        .catalog-swatch dd { margin: 0; font-family: monospace; font-size: 11px; color: var(--ink-soft); }
+        .catalog-type { display: grid; gap: 14px; }
+        .catalog-type div + div { border-top: 1px solid var(--line); padding-top: 12px; }
+        .catalog-display { color: var(--blue-950); font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); line-height: 1.05; }
+        .catalog-type .catalog-copy { display: block; margin-top: 3px; }
+        .catalog-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+        .catalog-controls { display: grid; gap: 14px; }
+        .catalog-controls .segmented { justify-self: start; }
+        .catalog-feedback { min-height: 1.5em; }
+        .catalog-controls input::placeholder { color: var(--ink-soft); }
+        .catalog-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .catalog-days li { display: grid; gap: 6px; justify-items: start; align-content: start; }
+        .catalog-day { position: relative; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--blue-950); font-size: 12px; font-weight: 700; }
+        .catalog-day--complete { border-color: var(--green); background: var(--green); color: #fff; }
+        .catalog-day--partial { border: 3px solid var(--green); border-bottom-color: var(--surface-muted); border-left-color: var(--surface-muted); }
+        .catalog-day--loss { border: 3px solid var(--red); }
+        .catalog-day--today { border: 2px solid var(--blue-950); }
+        .catalog-day--mixed::after { content: ''; position: absolute; bottom: 0; right: 0; width: 7px; height: 7px; border: 1px solid var(--surface); border-radius: 50%; background: var(--red); }
+        .catalog-tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 10px; }
+        .catalog-track { border: 1px solid var(--line); border-radius: 14px; padding: 11px; background: var(--surface-soft); font-size: 13px; font-weight: 700; }
+        .catalog-track::before { content: ''; display: block; width: 26px; height: 5px; margin-bottom: 7px; border-radius: 999px; background: var(--track); }
+        .catalog-track small { display: block; color: var(--ink-soft); font-weight: 400; }
+        @media (max-width: 760px) {
+            .catalog-hero, .catalog-grid { grid-template-columns: 1fr; }
+            .catalog-hero { margin-block: 20px; }
+        }
+        @media (max-width: 360px) { .catalog-days { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    </style>
+</head>
+<body>
+    <main class="catalog">
+        <div class="catalog-top">
+            <div class="brand">
+                <span class="brand__mark" aria-hidden="true">✦</span>
+                <span class="brand__text"><strong>My Diary</strong><small>private dashboard</small></span>
+            </div>
+            <nav class="catalog-nav" aria-label="Guide sections">
+                <a href="#palette">Colors</a>
+                <a href="#type">Typography</a>
+                <a href="#controls">Components</a>
+                <a href="#calendar">Calendar</a>
+                <a href="#world">World</a>
+            </nav>
+        </div>
+
+        <header class="catalog-hero">
+            <div class="page-head">
+                <div class="page-head__text">
+                    <h1 class="page-title">My Diary design system</h1>
+                    <p class="page-sub">Colors, typography and components for the private dashboard.</p>
+                    <a class="link-button" href="design-system.md">Guidelines and source files</a>
+                </div>
+            </div>
+            <figure class="catalog-art">
+                <img src="../public/images/world/background.png" alt="Illustrated landscape" width="1240" height="564">
+                <figcaption>Home page landscape</figcaption>
+            </figure>
+        </header>
+
+        <div class="catalog-grid">
+            <section class="card catalog-wide" id="palette" aria-labelledby="palette-title">
+                <header class="card-head"><h2 class="card-title" id="palette-title">Palette</h2></header>
+                <dl class="catalog-swatches">
+                    <div class="catalog-swatch" style="--swatch: var(--bg)"><dt>Background</dt><dd>#E7EDF3</dd></div>
+                    <div class="catalog-swatch" style="--swatch: var(--surface)"><dt>Surface</dt><dd>#FCFDFE</dd></div>
+                    <div class="catalog-swatch" style="--swatch: var(--ink)"><dt>Text</dt><dd>#14212C</dd></div>
+                    <div class="catalog-swatch" style="--swatch: var(--blue-950)"><dt>Action</dt><dd>#0E2A43</dd></div>
+                    <div class="catalog-swatch" style="--swatch: var(--blue-600)"><dt>Focus</dt><dd>#2C6E9E</dd></div>
+                    <div class="catalog-swatch" style="--swatch: var(--lilac)"><dt>Accent</dt><dd>#C98FD3</dd></div>
+                    <div class="catalog-swatch" style="--swatch: var(--green)"><dt>Success</dt><dd>#3E8E5A</dd></div>
+                    <div class="catalog-swatch" style="--swatch: var(--red)"><dt>Error</dt><dd>#C0524A</dd></div>
+                    <div class="catalog-swatch" style="--swatch: var(--amber)"><dt>Attention</dt><dd>#D7A24A</dd></div>
+                </dl>
+            </section>
+
+            <section class="card" id="type" aria-labelledby="type-title">
+                <header class="card-head"><h2 class="card-title" id="type-title">Typography</h2></header>
+                <div class="catalog-type">
+                    <div>
+                        <p class="catalog-display">Health</p>
+                        <span class="catalog-copy">Viaoda Libre 400 · page title</span>
+                    </div>
+                    <div>
+                        <p>Sleep 7 h 20 min · 10,000 steps</p>
+                        <span class="catalog-copy">Manrope 15 px · body and values</span>
+                    </div>
+                    <div>
+                        <p class="card-title">Weekly stats</p>
+                        <span class="catalog-copy">Manrope 700, 11.5 px · card heading</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" id="controls" aria-labelledby="controls-title">
+                <header class="card-head"><h2 class="card-title" id="controls-title">Buttons and inputs</h2></header>
+                <div class="catalog-buttons" id="demo-buttons">
+                    <button type="button" class="button button--primary" data-example="Primary action">Save</button>
+                    <button type="button" class="button button--soft" data-example="Secondary action">Refresh</button>
+                    <button type="button" class="button button--ghost" data-example="Low-priority action">Cancel</button>
+                    <button type="button" class="button button--primary" disabled>Saving…</button>
+                </div>
+                <div class="catalog-controls">
+                    <div class="segmented" id="demo-segments" role="group" aria-label="Example period">
+                        <button type="button" class="is-active" aria-pressed="true">Day</button>
+                        <button type="button" aria-pressed="false">Week</button>
+                        <button type="button" aria-pressed="false">Month</button>
+                    </div>
+                    <label class="field">
+                        <span>Note</span>
+                        <input type="text" placeholder="What stood out today?" autocomplete="off">
+                    </label>
+                    <p class="catalog-copy catalog-feedback" id="demo-status" role="status">Choose a button to see its role.</p>
+                </div>
+            </section>
+
+            <section class="card" id="calendar" aria-labelledby="calendar-title">
+                <header class="card-head"><h2 class="card-title" id="calendar-title">Day states</h2></header>
+                <ul class="catalog-days">
+                    <li><span class="catalog-day catalog-day--complete" aria-hidden="true">14</span><span class="catalog-copy">15 out of 15</span></li>
+                    <li><span class="catalog-day catalog-day--partial" aria-hidden="true">15</span><span class="catalog-copy">Partial score</span></li>
+                    <li><span class="catalog-day catalog-day--partial catalog-day--mixed" aria-hidden="true">16</span><span class="catalog-copy">Points and penalty</span></li>
+                    <li><span class="catalog-day catalog-day--loss" aria-hidden="true">17</span><span class="catalog-copy">Points lost</span></li>
+                    <li><span class="catalog-day" aria-hidden="true">18</span><span class="catalog-copy">No data</span></li>
+                    <li><span class="catalog-day catalog-day--today" aria-hidden="true">19</span><span class="catalog-copy">Today</span></li>
+                </ul>
+            </section>
+
+            <section class="card" aria-labelledby="sleep-title">
+                <header class="card-head"><h2 class="card-title" id="sleep-title">Sleep stages</h2></header>
+                <div class="sleep-stages__bar" aria-hidden="true">
+                    <span class="sleep-stages__seg sleep-stages__seg--light" style="width: 64%"></span>
+                    <span class="sleep-stages__seg sleep-stages__seg--deep" style="width: 20%"></span>
+                    <span class="sleep-stages__seg sleep-stages__seg--rem" style="width: 16%"></span>
+                </div>
+                <ul class="sleep-stages__legend catalog-copy">
+                    <li>Light · 4 h 42 min</li>
+                    <li>Deep · 1 h 28 min</li>
+                    <li>REM · 1 h 10 min</li>
+                </ul>
+            </section>
+
+            <section class="card catalog-wide" id="world" aria-labelledby="world-title">
+                <header class="card-head"><h2 class="card-title" id="world-title">World tracks</h2></header>
+                <ul class="catalog-tracks">
+                    <li class="catalog-track" style="--track: #8A5BE0">Wizard <small>Health</small></li>
+                    <li class="catalog-track" style="--track: #D7A24A">House <small>Finances</small></li>
+                    <li class="catalog-track" style="--track: #4C93C8">Workshop <small>Learning</small></li>
+                    <li class="catalog-track" style="--track: #90C64F">Lake <small>Journal</small></li>
+                    <li class="catalog-track" style="--track: #E58AA0">Cat <small>Publishing</small></li>
+                </ul>
+            </section>
+        </div>
+    </main>
+    <script>
+        const demoStatus = document.getElementById('demo-status');
+        document.getElementById('demo-buttons').addEventListener('click', (event) => {
+            const button = event.target.closest('button[data-example]');
+            if (button) demoStatus.textContent = button.dataset.example;
+        });
+
+        const segments = document.getElementById('demo-segments');
+        segments.addEventListener('click', (event) => {
+            const selected = event.target.closest('button');
+            if (!selected) return;
+
+            for (const button of segments.querySelectorAll('button')) {
+                const active = button === selected;
+                button.classList.toggle('is-active', active);
+                button.setAttribute('aria-pressed', String(active));
+            }
+        });
+    </script>
+</body>
+</html>

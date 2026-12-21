@@ -1,0 +1,32 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-DZb5Ylj1.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/Manrope-Variable-DIRNzeTG.ttf",
+      "assets/ViaodaLibre-Regular-D4e46QjY.ttf"
+    ]
+  },
+  "resources/fonts/Manrope-Variable.ttf": {
+    "file": "assets/Manrope-Variable-DIRNzeTG.ttf",
+    "src": "resources/fonts/Manrope-Variable.ttf"
+  },
+  "resources/fonts/ViaodaLibre-Regular.ttf": {
+    "file": "assets/ViaodaLibre-Regular-D4e46QjY.ttf",
+    "src": "resources/fonts/ViaodaLibre-Regular.ttf"
+  },
+  "resources/js/app.tsx": {
+    "file": "assets/app-DxYTL1Xw.js",
+    "name": "app",
+    "src": "resources/js/app.tsx",
+    "isEntry": true,
+    "css": [
+      "assets/app-C_U9VjLJ.css"
+    ]
+  }
+}

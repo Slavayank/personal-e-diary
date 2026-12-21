@@ -1,0 +1,63 @@
+.day-focus { position: relative; min-width: 0; perspective: 1100px; transform-style: preserve-3d; }
+.day-focus__face { backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .45s cubic-bezier(.33,.02,.23,1); }
+.day-focus__face[inert] { position: absolute; inset: 0; pointer-events: none; }
+.day-focus__face--day { transform: rotateY(0deg); }
+.day-focus__face--timer { transform: rotateY(180deg); }
+.day-focus.is-flipped .day-focus__face--day { transform: rotateY(-180deg); }
+.day-focus.is-flipped .day-focus__face--timer { transform: rotateY(0deg); }
+.day-focus .day-card__head { padding-right: 42px; }
+.day-focus__toggle { position: absolute; z-index: 1; right: 14px; top: 14px; }
+.focus-timer { isolation: isolate; position: relative; overflow: hidden; display: grid; gap: 9px; padding: 18px !important; color: #fff; background: #090f25; border: 1px solid #ffffff30; }
+.focus-timer::before, .focus-timer::after { content: ''; position: absolute; z-index: -1; inset: -35%; pointer-events: none; filter: blur(24px); }
+.focus-timer::before { background: radial-gradient(ellipse at 30% 55%, #283e99 0, transparent 48%), radial-gradient(ellipse at 66% 45%, #526ed0 0, transparent 43%), radial-gradient(ellipse at 73% 75%, #8055b5 0, transparent 40%); animation: focus-clouds-a 24s ease-in-out infinite alternate; }
+.focus-timer::after { background: radial-gradient(ellipse at 28% 24%, #8866bb99 0, transparent 42%), radial-gradient(ellipse at 69% 62%, #7089e899 0, transparent 43%); opacity: .7; animation: focus-clouds-b 31s ease-in-out infinite alternate; }
+@keyframes focus-clouds-a { 0% { transform: translate(-7%, -4%) rotate(-7deg) scale(1); } 50% { transform: translate(6%, 3%) rotate(4deg) scale(1.12); } 100% { transform: translate(-1%, 9%) rotate(10deg) scale(1.05); } }
+@keyframes focus-clouds-b { 0% { transform: translate(8%, 6%) rotate(7deg) scale(1.1); } 50% { transform: translate(-6%, 0) rotate(-5deg) scale(.98); } 100% { transform: translate(4%, -8%) rotate(-11deg) scale(1.15); } }
+.focus-timer .day-card__head { padding-right: 28px; margin: 0; }
+.focus-timer .day-card__title { color: white; font-size: 22px; line-height: 1.1; }
+.focus-timer .day-card__kicker { color: #ffffffbd; font-size: 9px; margin-bottom: 4px; }
+.day-focus.is-flipped .day-focus__toggle { color: #fff; background: #ffffff17; border-color: #ffffff38; right: 12px; top: 12px; }
+.focus-timer__clock { position: relative; display: grid; place-items: center; height: 140px; text-align: center; }
+.focus-timer__dial { position: absolute; width: 140px; height: 140px; color: #f1f8e8; }
+.focus-timer__arc { transition: stroke-dashoffset .5s linear; }
+.focus-timer__readout { z-index: 1; }
+.focus-timer__clock output { display: block; font: 500 32px/1.15 var(--font-body, sans-serif); letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: white; }
+.focus-timer__clock p { margin: 5px 0 0; color: #ffffffcf; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+.focus-timer__presets { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; border: 0; padding: 0; margin: 0; }
+.focus-timer__presets legend, .focus-timer__field { color: var(--ink-soft); font-size: 12px; font-weight: 650; }
+.focus-timer__presets legend { margin-bottom: 6px; }
+.focus-timer__presets button, .focus-timer select { border: 1px solid #ffffff30; border-radius: 9px; color: #fff; background: #ffffff12; padding: 5px 3px; min-height: 29px; font: inherit; }
+.focus-timer__presets button { font-size: 12px; cursor: pointer; }
+.focus-timer__presets button[aria-pressed="true"] { border-color: #ffffffab; background: #ffffff2d; }
+.focus-timer__field { display: grid; gap: 5px; min-width: 0; }
+.focus-timer select { width: 100%; min-width: 0; padding-inline: 8px; }
+.focus-timer select option { color: #263822; background: #f7faf4; }
+.focus-timer__task select { font-size: 10px; text-overflow: ellipsis; }
+.focus-timer__footer { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+.focus-timer__audio { flex: 1; max-width: 115px; }
+.focus-timer__audio select { font-size: 10px; }
+.focus-timer__actions { display: flex; gap: 5px; }
+.focus-timer__actions .button { min-height: 32px; padding: 6px 11px; font-size: 11px; border-radius: 10px; }
+.focus-timer__actions .button--primary { color: #fff; background: #233d24dd; border-color: #ffffff15; }
+.focus-timer__actions .button--soft { color: white; background: #ffffff22; }
+.focus-timer__sound { justify-self: start; color: #fff; font-size: 10px; text-decoration: underline; }
+.focus-timer :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.focus-timer :disabled { opacity: .55; cursor: default; }
+.focus-timer__controls { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; }
+.focus-timer__controls .focus-timer__presets, .focus-timer__controls .focus-timer__actions { display: contents; }
+.focus-timer__controls button { width: 100%; min-height: 0; aspect-ratio: 1; display: grid; place-items: center; padding: 0; border: 1px solid #ffffff40; border-radius: 8px; color: white; background: #ffffff12; font: 600 11px/1 sans-serif; cursor: pointer; }
+.focus-timer__actions button { background: #153e6555; }
+.focus-task-picker { position: relative; min-width: 0; }
+.focus-task-picker__trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; min-height: 31px; color: white; background: #ffffff15; border: 1px solid #ffffff35; border-radius: 9px; font-size: 11px; text-align: left; }
+.focus-task-picker__trigger > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.focus-task-picker__popup { position: relative; z-index: 5; margin-top: 5px; width: 100%; max-width: 100%; padding: 6px; border: 1px solid #c3def2; border-radius: 10px; background: #f6fbff; color: #183951; box-shadow: 0 7px 24px #142b4938; }
+.focus-task-picker__popup input { width: 100%; min-width: 0; padding: 6px; border: 1px solid #c5dce9; border-radius: 5px; color: #183951; background: white; font-size: 11px; }
+.focus-task-picker__popup [role=listbox] { max-height: 116px; overflow-y: auto; overflow-x: hidden; margin-top: 4px; }
+.focus-task-picker__popup [role=option] { display: block; width: 100%; text-align: left; padding: 7px; border: 0; border-radius: 4px; background: transparent; color: #183951; white-space: normal; overflow-wrap: anywhere; font-size: 11px; }
+.focus-task-picker__popup [role=option]:hover, .focus-task-picker__popup [role=option]:focus-visible, .focus-task-picker__popup [aria-selected=true] { background: #d9eafa; outline-color: #397dab; }
+@media (prefers-reduced-motion: reduce) {
+    .day-focus__face { transition: none; transform: none !important; }
+    .day-focus__face[inert] { visibility: hidden; }
+    .focus-timer::before, .focus-timer::after { animation: none; }
+    .focus-timer__arc { transition: none; }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="plaster" x1="356" y1="288" x2="411" y2="406" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4CFAB"/>
+      <stop offset=".56" stop-color="#E9C2A9"/>
+      <stop offset="1" stop-color="#DDB6A5"/>
+    </linearGradient>
+  </defs>
+  <!-- Plaster spans the front gable return and meets the original slanted timber post. -->
+  <path d="M337 276L360 295L450 304L441 390L424 404L331 406Z" fill="url(#plaster)"/>
+  <path d="M338 280L358 298L354 390L335 401Z" fill="#CA9E8F"/>
+  <path d="M358 297L447 305L445 317L367 309L355 312Z" fill="#C99A7D"/>
+  <path d="M428 315L443 313L435 390L421 390Z" fill="#D5AA96"/>
+  <path d="M354 389L425 389L423 402L365 405L336 403L337 394Z" fill="#BB9AA4"/>
+  <path d="M355 391L367 390L366 401L350 402Z" fill="#CFABB0"/>
+</svg>

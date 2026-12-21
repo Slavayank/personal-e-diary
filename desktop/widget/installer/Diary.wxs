@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+ <Product Id="{3D52DB20-B60D-4E8A-85D9-72811FB68052}" Name="Diary Widget" Language="1033" Codepage="1252" Version="0.1.0" Manufacturer="Personal Diary" UpgradeCode="{FD45E08D-F979-482E-B242-DA98DF1B9415}">
+  <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Platform="x64" SummaryCodepage="1252" />
+  <MajorUpgrade DowngradeErrorMessage="A newer widget version is installed."/>
+  <MediaTemplate EmbedCab="yes"/>
+  <Directory Id="TARGETDIR" Name="SourceDir">
+   <Directory Id="LocalAppDataFolder">
+    <Directory Id="ProgramsDir" Name="Programs">
+     <Directory Id="INSTALLDIR" Name="PersonalDiaryWidget">
+      <Component Id="Widget" Guid="{ED804835-BE1F-4718-B7DF-611396A06B4C}" Win64="yes">
+       <File Id="DiaryExe" Name="diary-widget.exe" Source="$(var.WidgetExe)" />
+       <File Id="FontLicense" Name="OFL-ViaodaLibre.txt" Source="assets\OFL-ViaodaLibre.txt"/>
+       <Shortcut Id="StartDiary" Directory="ProgramMenuFolder" Name="Diary Widget" Target="[#DiaryExe]" WorkingDirectory="INSTALLDIR" Description="Diary and PC activity"/>
+       <RegistryValue Root="HKCU" Key="Software\PersonalDiaryWidget" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+       <RemoveFolder Id="RemoveDiaryFolder" Directory="INSTALLDIR" On="uninstall"/>
+      </Component>
+     </Directory>
+    </Directory>
+   </Directory>
+   <Directory Id="ProgramMenuFolder"/>
+  </Directory>
+  <Feature Id="DiaryFeature" Title="Diary Widget" Level="1"><ComponentRef Id="Widget"/></Feature>
+  <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR"/>
+  <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Open Diary Widget settings"/>
+  <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1"/>
+  <CustomAction Id="StartDiaryWidget" FileKey="DiaryExe" ExeCommand="--settings" Execute="immediate" Impersonate="yes" Return="asyncNoWait"/>
+  <CustomAction Id="RemoveDiaryStartup" FileKey="DiaryExe" ExeCommand="--remove-startup" Execute="deferred" Impersonate="yes" Return="ignore"/>
+  <InstallExecuteSequence>
+   <Custom Action="RemoveDiaryStartup" Before="RemoveFiles">Installed AND REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>
+  </InstallExecuteSequence>
+  <UI>
+   <UIRef Id="WixUI_InstallDir"/>
+   <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="9">NOT Installed</Publish>
+   <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="9">NOT Installed</Publish>
+   <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="StartDiaryWidget" Order="1">WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed</Publish>
+  </UI>
+ </Product>
+</Wix>

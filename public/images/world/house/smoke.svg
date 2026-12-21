@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="paint0_linear_1449_7942" x1="59.86" x2="59.86" y1=".6782" y2="7.764" gradientTransform="scale(6.4)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CAB9E0" offset="0" />
+      <stop stop-color="#9C94D1" offset="1" />
+    </linearGradient>
+    <linearGradient id="paint1_linear_1449_7942" x1="53.41" x2="53.41" y1="4.649" y2="11.02" gradientTransform="scale(6.4)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CAB9E8" offset="0" />
+      <stop stop-color="#B6A4CF" offset="1" />
+    </linearGradient>
+    <linearGradient id="paint2_linear_1449_7942" x1="51.53" x2="51.53" y1="12.07" y2="12.43" gradientTransform="scale(6.4)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CAB9E0" offset="0" />
+      <stop stop-color="#9C94D1" offset="1" />
+    </linearGradient>
+  </defs>
+  <g id="high">
+    <path d="m357.8 34.24c-1.28-12.8 6.4-22.59 22.21-28.29l14.27-1.6c8.704 0.448 16 3.52 20.29 7.552l5.248 9.792c0.064 4.16-0.512 7.872-1.472 11.01-3.84 7.104-11.9 12.16-20.61 15.55-10.88 2.304-22.08 1.536-30.27-1.472l-9.664-12.54z" fill="url(#paint0_linear_1449_7942)" />
+    <path d="m394.8 4.544-0.832 22.02 24.58 6.016c0.896-3.328 1.408-6.912 1.344-10.88l-5.248-9.792c-5.312-4.416-12.48-7.168-19.84-7.36z" fill="#F8E2E7" opacity=".3" />
+    <path d="m366.4 14.02c7.744 2.304 16.77 6.464 20.35 14.59l-17.54 13.95-10.94-8.704c-1.344-7.872 1.792-14.78 8.128-19.84z" fill="#6157B3" opacity=".2" />
+    <path d="m393.9 26.56-19.84 21.38c7.552 1.92 15.94 1.92 23.62 0.512 9.28-3.328 17.09-8.704 20.61-15.74l-24.38-6.144z" fill="#8F6E93" opacity=".2" />
+  </g>
+  <g id="middle">
+    <path d="m313.3 43.52c7.424-9.856 17.86-14.02 31.1-13.76 11.9 1.024 20.29 5.952 23.94 13.06 2.176 6.08 1.6 12.16-0.384 16.13l-4.16 5.312c-6.656 4.416-15.17 6.336-22.98 6.272l-21.7-3.392c-4.224-2.432-7.104-5.44-7.808-9.088-1.152-5.376-0.448-10.43 1.984-14.53z" fill="url(#paint1_linear_1449_7942)" />
+    <path d="m344.4 29.95-7.04 16.45 30.72-3.136c-3.904-7.936-13.31-13.06-23.68-13.31z" fill="#F0D9F0" opacity=".3" />
+    <path d="m337.3 46.4-5.952 16.13-11.9 3.776c-8.448-4.544-10.69-14.72-6.08-22.91l23.94 3.008z" fill="#6157C4" opacity=".2" />
+    <path d="m337.3 46.4 26.69 17.15c-6.4 4.992-15.1 7.104-23.17 6.976l-10.5-4.352 6.976-19.78z" fill="#8F6E93" opacity=".2" />
+  </g>
+  <g id="low">
+    <circle cx="328.9" cy="73.03" r="12.42" fill="url(#paint2_linear_1449_7942)" />
+    <path d="m329.7 62.46-1.984 11.26 10.88 3.968c6.4-6.08 0.704-15.49-8.896-15.23z" fill="#D7C4E4" opacity=".2" />
+    <path d="m317 67.46c1.536 4.288 4.928 6.976 9.856 8l-2.816 4.16c-9.472-0.192-11.07-7.552-7.04-12.16z" fill="#8979B1" opacity=".2" />
+  </g>
+</svg>

@@ -1,0 +1,1 @@
+97dece44ca0e540ec75ab604ebb86173b37d8d8bc919164c2cc1a26af4b7bd1c  DiaryWidgetSetup.msi
