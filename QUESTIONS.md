@@ -30,7 +30,9 @@ Start with question 1 alone. Wait for the answer. Then ask two to four related q
 19. Which accounts, categories, transfers, debts and budgets matter?
 
 ## PC time and daily reminders
-20. Would you like the Windows widget, and can you install it on your device? If yes, which PC and Windows version do you use?
+20. Which computer and OS version do you use? On Windows, would you like to install the included widget? On macOS or Linux, would you prefer manual time entries or help building a small automatic tracker from the [Rust source](desktop/widget/PORTING.md)? Only Windows has a ready-to-install widget.
+
+    For a custom tracker, confirm the target OS and ask questions 22 and 24. Start with total time only. Also offer the reminders below.
 
     If the owner declines, lacks a compatible PC or cannot install the widget, skip questions 21–24. Ask the following instead, even if the owner skipped PC tracking.
 

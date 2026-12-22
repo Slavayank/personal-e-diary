@@ -1,5 +1,7 @@
 # Diary Widget for Windows 10/11 x64
 
+For macOS or Linux, see the [optional Rust tracker porting guide](PORTING.md). Only Windows builds are included.
+
 ## Install and connect
 
 1. Use desktop/windows/DiaryWidgetSetup.msi for English or desktop/windows/ru/DiaryWidgetSetup.msi for Russian. Both packages are unsigned. Compare Get-FileHash with SHA256SUMS.txt in the matching directory and use a trusted copy. Install for the current user. To switch languages, exit the tray app and uninstall before installing the other package. The website selector affects the web interface only.

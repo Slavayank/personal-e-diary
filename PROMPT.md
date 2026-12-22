@@ -22,6 +22,10 @@ Run the local checks in docs/INSTALL.md. Test mobile and desktop, login, saving 
 
 Always ask about device compatibility and preference before installation, even when the initial setup message mentions installing the widget. Follow question 20 in QUESTIONS.md. Install only when the owner wants it and the PC supports it. If the owner declines, cannot install it, has no compatible PC or setup fails, offer the two reminders below. Skipping both is allowed and must not block deployment.
 
+### If the owner uses macOS or Linux
+
+Only Windows installers are included. Offer manual PC time and daily reminders first. If the owner explicitly wants automatic tracking, offer a separate, optional [Rust tracker port](desktop/widget/PORTING.md) for their OS. Agree on scope before writing code. A background tracker is enough. Keep diary deployment independent of this work.
+
 ### If the owner chooses the Windows widget
 
 For a Windows owner, customize and install the widget on the agreed PC after confirming the target and permissions. Match its language to the interview. Choose desktop/windows/DiaryWidgetSetup.msi for English or desktop/windows/ru/DiaryWidgetSetup.msi for Russian. For a new language or custom visuals, update source, rebuild, verify the MSI and regenerate checksums. Explain unsigned installer status. Verify the checksum before running it. Never embed keys.
