@@ -1,1 +1,1 @@
-97dece44ca0e540ec75ab604ebb86173b37d8d8bc919164c2cc1a26af4b7bd1c  DiaryWidgetSetup.msi
+9659c22e87117fedaa094f6debe78a099e9ebcb7b9a4a68332ddb92c5486ed27  DiaryWidgetSetup.msi

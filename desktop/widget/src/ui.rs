@@ -114,7 +114,7 @@ slint::slint! {
         public function light-theme() { Palette.color-scheme = ColorScheme.light; }
         VerticalBox {
             padding: 24px; spacing: 16px;
-            Text { text: "Diary Widget 0.1.0"; color: #0e2a43; font-size: 23px; }
+            Text { text: "Diary Widget 0.1.1"; color: #0e2a43; font-size: 23px; }
             Text { text: "Personal Windows widget · Rust"; color: #2c6e9e; }
             AboutSlint { }
         }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
- <Product Id="{3D52DB20-B60D-4E8A-85D9-72811FB68052}" Name="Diary Widget" Language="1033" Codepage="1252" Version="0.1.0" Manufacturer="Personal Diary" UpgradeCode="{FD45E08D-F979-482E-B242-DA98DF1B9415}">
+ <Product Id="{648C093C-7EDF-4CE0-8B4B-E0F9DA1AC38B}" Name="Diary Widget" Language="1033" Codepage="1252" Version="0.1.1" Manufacturer="Personal Diary" UpgradeCode="{FD45E08D-F979-482E-B242-DA98DF1B9415}">
   <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Platform="x64" SummaryCodepage="1252" />
   <MajorUpgrade DowngradeErrorMessage="A newer widget version is installed."/>
   <MediaTemplate EmbedCab="yes"/>
